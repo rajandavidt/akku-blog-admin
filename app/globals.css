@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to use user's color token system */
+  /* Brand Colors */
+  --brand-25: #fcfaff;
+  --brand-50: #f9f5ff;
+  --brand-100: #f4ebff;
+  --brand-200: #e9d7fe;
+  --brand-300: #d6bbfb;
+  --brand-400: #b692f6;
+  --brand-500: #9e77ed;
+  --brand-600: #7f56d9;
+  --brand-700: #6a41c8;
+  --brand-800: #48298e;
+  --brand-900: #38206f;
+  --brand-950: #28174f;
+
+  /* Base Colors */
+  --base-white: #ffffff;
+  --base-black: #000000;
+  --base-transparent: transparent;
+
+  /* Gray Colors */
+  --gray-25: #fdfdfd;
+  --gray-50: #fafafa;
+  --gray-100: #f5f5f5;
+  --gray-200: #e9eaeb;
+  --gray-300: #d5d7da;
+  --gray-400: #a4a7ae;
+  --gray-500: #717680;
+  --gray-600: #535862;
+  --gray-700: #414651;
+  --gray-800: #252b37;
+  --gray-900: #181d27;
+  --gray-950: #0a0d12;
+
+  /* Semantic Colors */
+  --error-500: #f04438;
+  --error-600: #d92d20;
+  --warning-500: #f79009;
+  --success-500: #17b26a;
+  --success-600: #079455;
+
+  /* Mapped Colors for Components */
+  --background: var(--gray-50);
+  --foreground: var(--gray-900);
+  --card: var(--base-white);
+  --card-foreground: var(--gray-900);
+  --popover: var(--base-white);
+  --popover-foreground: var(--gray-900);
+  --primary: var(--brand-600);
+  --primary-foreground: var(--base-white);
+  --secondary: var(--gray-100);
+  --secondary-foreground: var(--gray-900);
+  --muted: var(--gray-100);
+  --muted-foreground: var(--gray-600);
+  --accent: var(--brand-50);
+  --accent-foreground: var(--brand-700);
+  --destructive: var(--error-500);
+  --destructive-foreground: var(--base-white);
+  --border: var(--gray-200);
+  --input: var(--base-white);
+  --ring: var(--brand-600);
+  --radius: 0.5rem;
+
+  /* Sidebar Colors */
+  --sidebar: var(--base-white);
+  --sidebar-foreground: var(--gray-700);
+  --sidebar-primary: var(--brand-600);
+  --sidebar-primary-foreground: var(--base-white);
+  --sidebar-accent: var(--brand-50);
+  --sidebar-accent-foreground: var(--brand-700);
+  --sidebar-border: var(--gray-200);
+  --sidebar-ring: var(--brand-600);
+}
+
+.dark {
+  /* Updated dark mode colors to use user's color tokens */
+  --background: var(--gray-900);
+  --foreground: var(--gray-50);
+  --card: var(--gray-800);
+  --card-foreground: var(--gray-50);
+  --popover: var(--gray-800);
+  --popover-foreground: var(--gray-50);
+  --primary: var(--brand-500);
+  --primary-foreground: var(--base-white);
+  --secondary: var(--gray-700);
+  --secondary-foreground: var(--gray-100);
+  --muted: var(--gray-700);
+  --muted-foreground: var(--gray-400);
+  --accent: var(--gray-700);
+  --accent-foreground: var(--gray-100);
+  --destructive: var(--error-500);
+  --destructive-foreground: var(--base-white);
+  --border: var(--gray-700);
+  --input: var(--gray-700);
+  --ring: var(--brand-500);
+
+  /* Dark Sidebar Colors */
+  --sidebar: var(--gray-800);
+  --sidebar-foreground: var(--gray-200);
+  --sidebar-primary: var(--brand-500);
+  --sidebar-primary-foreground: var(--base-white);
+  --sidebar-accent: var(--gray-700);
+  --sidebar-accent-foreground: var(--gray-100);
+  --sidebar-border: var(--gray-700);
+  --sidebar-ring: var(--brand-500);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Added brand color utilities */
+  --color-brand-25: var(--brand-25);
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-brand-950: var(--brand-950);
+
+  /* Added semantic color utilities */
+  --color-success: var(--success-500);
+  --color-success-600: var(--success-600);
+  --color-warning: var(--warning-500);
+  --color-error: var(--error-500);
+  --color-error-600: var(--error-600);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  /* Added custom utility classes for brand colors */
+  .text-brand-primary {
+    color: var(--brand-600);
+  }
+  .text-brand-secondary {
+    color: var(--brand-500);
+  }
+  .bg-brand-primary {
+    background-color: var(--brand-600);
+  }
+  .bg-brand-light {
+    background-color: var(--brand-50);
+  }
+  .border-brand {
+    border-color: var(--brand-200);
+  }
+  .hover\:bg-brand-primary:hover {
+    background-color: var(--brand-600);
+  }
+  .hover\:text-brand-primary:hover {
+    color: var(--brand-600);
+  }
+}
